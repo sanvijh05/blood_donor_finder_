@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blood Donation Finder</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>🩸 Blood Donation Finder</h1>
+    <p>Find donors and create emergency blood requests.</p>
+  </header>
+  <main>
+    <section class="intro">
+      <div><strong id="donorCount">0</strong>Registered donors</div>
+      <div><strong id="availableCount">0</strong>Available donors</div>
+      <div><strong id="requestCount">0</strong>Active requests</div>
+    </section>
+
+    <section>
+      <h2>Register as a Donor</h2>
+      <form id="donorForm">
+        <input type="hidden" id="donorId">
+        <div class="grid">
+          <label>Full Name *<input id="name" required></label>
+          <label>Blood Group *<select id="bloodGroup" required></select></label>
+          <label>Phone Number *<input id="phone" required></label>
+          <label>Email<input id="email" type="email"></label>
+          <label>Location *<input id="location" required></label>
+          <label>Last Donation Date<input id="lastDonationDate" type="date"></label>
+        </div>
+        <label>Extra Information<textarea id="notes" placeholder="Any relevant information"></textarea></label>
+        <label class="checkbox"><input type="checkbox" id="availability" checked> I am currently available to donate</label>
+        <button type="submit">Save Donor</button><button id="cancelEdit" type="button" class="secondary hidden">Cancel Edit</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Find Donors</h2>
+      <div class="filters"><input id="search" placeholder="Search name or location"><select id="filterBlood"><option value="">All blood groups</option></select><input id="filterLocation" placeholder="Filter location"><label class="checkbox"><input type="checkbox" id="onlyAvailable">Available only</label><button id="searchButton">Search</button></div>
+      <div id="donorList" class="cards"></div>
+    </section>
+
+    <section>
+      <h2>Create Emergency Blood Request</h2>
+      <form id="requestForm">
+        <div class="grid">
+          <label>Required Blood Group *<select id="requiredBloodGroup" required></select></label>
+          <label>Quantity (units) *<input id="quantity" type="number" min="1" required></label>
+          <label>Patient Name *<input id="patientName" required></label>
+          <label>Hospital Name *<input id="hospitalName" required></label>
+          <label>Location *<input id="requestLocation" required></label>
+          <label>Required Date and Time *<input id="requiredAt" type="datetime-local" required></label>
+          <label>Contact Name *<input id="contactName" required></label>
+          <label>Contact Phone *<input id="contactPhone" required></label>
+        </div>
+        <label>Emergency Description<textarea id="description"></textarea></label>
+        <button type="submit">Create Emergency Request</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Emergency Requests</h2>
+      <select id="statusFilter"><option value="">All requests</option><option>Active</option><option>Fulfilled</option><option>Cancelled</option></select>
+      <div id="requestList" class="cards"></div>
+    </section>
+  </main>
+  <div id="message"></div>
+  <script src="app.js"></script>
+</body>
+</html>
